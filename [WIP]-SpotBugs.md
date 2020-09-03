@@ -89,10 +89,8 @@
                         <property name="spotbugs.home" value="../../env/plugin/spotbugs" />
                         <taskdef name="computeBugHistory" classname="edu.umd.cs.findbugs.anttask.ComputeBugHistoryTask" classpath="${spotbugs.home}/lib/spotbugs-ant.jar"/>
                         <computeBugHistory home="${spotbugs.home}" output="../../target/spotbugs/unionbugsXml.xml" debug="true">
-                            <datafile name="${basedir}/../../module/configuration/target/spotbugsXml.xml" />
-                            <datafile name="${basedir}/../../module/engine-wrapper/target/spotbugsXml.xml" />
-                            <datafile name="${basedir}/../../module/framework-core/target/spotbugsXml.xml" />
-                            <datafile name="${basedir}/../../module/framework-model/target/spotbugsXml.xml" />
+                            <datafile name="${basedir}/../../module1/target/spotbugsXml.xml" />
+                            <datafile name="${basedir}/../../module2/target/spotbugsXml.xml" />
                             <datafile name="${basedir}/target/spotbugsXml.xml" />
                         </computeBugHistory>
                     </tasks>
