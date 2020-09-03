@@ -1,6 +1,6 @@
 # 静的解析
 ## SpotBugs
-### 親プロジェクト
+### 親プロジェクト pom.xml
 ```xml:pom.xml
 <pluginManagement>
     <plugins>
@@ -65,3 +65,39 @@
     </plugins>
 </pluginManagement>
 ```
+
+### 子プロジェクト pom.xml
+<plugins>
+    <plugin>
+        <groupId>com.github.spotbugs</groupId>
+        <artifactId>spotbugs-maven-plugin</artifactId>
+    </plugin>
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <executions>
+            <execution>
+                <id>union-bugs</id>
+                <phase>test</phase>
+                <goals>
+                    <goal>run</goal>
+                </goals>
+                <configuration>
+                    <tasks>
+                        <mkdir dir="../../target/spotbugs" />
+                        <property name="spotbugs.home" value="../../env/plugin/spotbugs" />
+                        <taskdef name="computeBugHistory" classname="edu.umd.cs.findbugs.anttask.ComputeBugHistoryTask" classpath="${spotbugs.home}/lib/spotbugs-ant.jar"/>
+                        <computeBugHistory home="${spotbugs.home}" output="../../target/spotbugs/unionbugsXml.xml" debug="true">
+                            <datafile name="${basedir}/../../module/configuration/target/spotbugsXml.xml" />
+                            <datafile name="${basedir}/../../module/engine-wrapper/target/spotbugsXml.xml" />
+                            <datafile name="${basedir}/../../module/framework-core/target/spotbugsXml.xml" />
+                            <datafile name="${basedir}/../../module/framework-model/target/spotbugsXml.xml" />
+                            <datafile name="${basedir}/target/spotbugsXml.xml" />
+                        </computeBugHistory>
+                    </tasks>
+                </configuration>
+            </execution>
+        </executions>
+    </plugin>
+</plugins>
