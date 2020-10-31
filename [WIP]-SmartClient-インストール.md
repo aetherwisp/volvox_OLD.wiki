@@ -1,3 +1,7 @@
+# [axios](https://github.com/axios/axios)
+　Promise ベースの HTTP クライアント。  
+　ajax 通信のために利用する。
+
 # SmartClient
 ## バージョン
 LGPL 版を使用
