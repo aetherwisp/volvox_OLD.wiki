@@ -2,6 +2,12 @@
 ## SpotBugs
 ### 親プロジェクト pom.xml
 ```xml:pom.xml
+<properties>
+    <spotbugs.version>3.1.11</spotbugs.version>
+</properties>
+
+・・・
+
 <pluginManagement>
     <plugins>
         <plugin>
