@@ -13,24 +13,25 @@
 ### モジュール固有のプロパティファイルの配置
 ```
 volvox/
-    application/
-        src/main/resources/config/
-            application.yml          ... アプリケーション層サブモジュールのプロファイル共通のプロパティファイル
-            application-dev.yml      ... アプリケーション層サブモジュールの dev プロファイルのプロパティファイル
-            application-stg.yml      ... アプリケーション層サブモジュールの stg プロファイルのプロパティファイル
-            application-prd.yml      ... アプリケーション層サブモジュールの prd プロファイルのプロパティファイル
-    domain/
-        src/main/resources/config/
-            domain.yml               ... ドメイン層サブモジュールのプロファイル共通のプロパティファイル
-            domain-dev.yml           ... ドメイン層サブモジュールの dev プロファイルのプロパティファイル
-            domain-stg.yml           ... ドメイン層サブモジュールの stg プロファイルのプロパティファイル
-            domain-prd.yml           ... ドメイン層サブモジュールの prd プロファイルのプロパティファイル
-    infrastructure/
-        src/main/resources/config/
-            domain.yml               ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
-            domain-dev.yml           ... インフラ層サブモジュールの dev プロファイルのプロパティファイル
-            domain-stg.yml           ... インフラ層サブモジュールの stg プロファイルのプロパティファイル
-            domain-prd.yml           ... インフラ層サブモジュールの prd プロファイルのプロパティファイル
+    app/
+        application/
+            src/main/resources/config/
+                application.yml          ... アプリケーション層サブモジュールのプロファイル共通のプロパティファイル
+                application-dev.yml      ... アプリケーション層サブモジュールの dev プロファイルのプロパティファイル
+                application-stg.yml      ... アプリケーション層サブモジュールの stg プロファイルのプロパティファイル
+                application-prd.yml      ... アプリケーション層サブモジュールの prd プロファイルのプロパティファイル
+        domain/
+            src/main/resources/config/
+                domain.yml               ... ドメイン層サブモジュールのプロファイル共通のプロパティファイル
+                domain-dev.yml           ... ドメイン層サブモジュールの dev プロファイルのプロパティファイル
+                domain-stg.yml           ... ドメイン層サブモジュールの stg プロファイルのプロパティファイル
+                domain-prd.yml           ... ドメイン層サブモジュールの prd プロファイルのプロパティファイル
+        infrastructure/
+            src/main/resources/config/
+                domain.yml               ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
+                domain-dev.yml           ... インフラ層サブモジュールの dev プロファイルのプロパティファイル
+                domain-stg.yml           ... インフラ層サブモジュールの stg プロファイルのプロパティファイル
+                domain-prd.yml           ... インフラ層サブモジュールの prd プロファイルのプロパティファイル
 ```
 
 
