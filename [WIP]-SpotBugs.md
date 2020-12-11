@@ -73,8 +73,9 @@
     </pluginManagement>
 ```
 
-### 子プロジェクト pom.xml
+### 集約プロジェクト pom.xml
 ```
+・・・
 <build>
     <plugins>
         <plugin>
@@ -106,6 +107,20 @@
                     </configuration>
                 </execution>
             </executions>
+        </plugin>
+    </plugins>
+</build>
+```
+
+
+### 集約プロジェクト pom.xml
+```
+・・・
+<build>
+    <plugins>
+        <plugin>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-maven-plugin</artifactId>
         </plugin>
     </plugins>
 </build>
