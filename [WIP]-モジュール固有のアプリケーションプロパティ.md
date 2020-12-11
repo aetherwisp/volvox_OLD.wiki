@@ -11,7 +11,7 @@
 　そのために application.yml を各モジュールごとに分割します。
 
 ### モジュール固有のプロパティファイルの配置
-```xml
+```
 volvox/
     application/
         src/main/resources/config/
@@ -31,4 +31,10 @@ volvox/
             domain-dev.yml           ... インフラ層サブモジュールの dev プロファイルのプロパティファイル
             domain-stg.yml           ... インフラ層サブモジュールの stg プロファイルのプロパティファイル
             domain-prd.yml           ... インフラ層サブモジュールの prd プロファイルのプロパティファイル
+```
+
+
+### モジュール固有のプロパティファイルの読み込み
+#### アプリケーション層
+```java
 ```
