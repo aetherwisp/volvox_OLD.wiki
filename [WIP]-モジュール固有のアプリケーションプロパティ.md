@@ -11,7 +11,7 @@
 　そのために application.yml を各モジュールごとに分割します。
 
 ### モジュール固有のプロパティファイルの配置
-```
+```xml
 volvox/
     application/
         src/main/resources/config/
