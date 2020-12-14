@@ -25,19 +25,55 @@ volvox/
                 domain-prd.yml           ... ドメイン層サブモジュールの prd プロファイルのプロパティファイル
         infrastructure/
             src/main/resources/config/
-                domain.yml               ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
-                domain-dev.yml           ... インフラ層サブモジュールの dev プロファイルのプロパティファイル
-                domain-stg.yml           ... インフラ層サブモジュールの stg プロファイルのプロパティファイル
-                domain-prd.yml           ... インフラ層サブモジュールの prd プロファイルのプロパティファイル
+                infrastructure.yml       ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
+                infrastructure-dev.yml   ... インフラ層サブモジュールの dev プロファイルのプロパティファイル
+                infrastructure-stg.yml   ... インフラ層サブモジュールの stg プロファイルのプロパティファイル
+                infrastructure-prd.yml   ... インフラ層サブモジュールの prd プロファイルのプロパティファイル
 ```
 
 
 ### モジュール固有のプロパティファイルの読み込み
 　Spring Boot ではデフォルトの application.yml 以外のファイルを読み込ませるための方法があります。  
-　本プロジェクトでは @Configuration で装飾されたクラス内の @PropertySource アノテーションでモジュール固有のファイルを読み込みます。
+　本プロジェクトでは @Configuration で装飾されたクラス内の @PropertySource アノテーションでモジュール固有のファイルを読み込みます。  
+　但し、@PropertySource アノテーションでは YAML 形式のファイルには対応していないため、factory 属性で YAML 形式ファイルから java.util.Properties に[変換するクラス](https://github.com/aetherwisp/volvox/blob/master/app/domain/src/main/java/com/github/aetherwisp/volvox/domain/context/YamlPropertySourceFactory.java)を指定します。
 
 #### アプリケーション層
+　アプリケーション層のファイルはデフォルトの application.yml を使用するため、クラスでのファイル読み込みは不要です。
+
+#### ドメイン層
 ```java
+@Configuration
+public class VolvoxDomainConfiguration {
+    @Configuration
+    @PropertySource(factory = YamlPropertySourceFactory.class,
+            value = {"classpath:config/domain.yml",
+                    "classpath:config/domain-dev.yml"},
+            ignoreResourceNotFound = true)
+    @Profile("dev")
+    static class DevelopConfiguration {
+        // do nothing.
+    }
+
+    @Configuration
+    @PropertySource(factory = YamlPropertySourceFactory.class,
+            value = {"classpath:config/domain.yml",
+                    "classpath:config/domain-stg.yml"},
+            ignoreResourceNotFound = true)
+    @Profile("stg")
+    static class StagingConfiguration {
+        // do nothing.
+    }
+
+    @Configuration
+    @PropertySource(factory = YamlPropertySourceFactory.class,
+            value = {"classpath:config/domain.yml",
+                    "classpath:config/domain-prd.yml"},
+            ignoreResourceNotFound = true)
+    @Profile("prd")
+    static class ProductConfiguration {
+        // do nothing.
+    }
+}
 ```
 
 #### インフラ層
@@ -46,30 +82,30 @@ volvox/
 public class VolvoxInfrastructureConfiguration {
     @Configuration
     @PropertySource(factory = YamlPropertySourceFactory.class,
-            value = {"classpath:config/volvox-infrastructure.yml",
-                    "classpath:config/volvox-infrastructure-" + DEV + ".yml"},
+            value = {"classpath:config/infrastructure.yml",
+                    "classpath:config/infrastructure-dev.yml"},
             ignoreResourceNotFound = true)
-    @Profile(DEV)
+    @Profile("dev")
     static class DevelopConfiguration {
         // do nothing.
     }
 
     @Configuration
     @PropertySource(factory = YamlPropertySourceFactory.class,
-            value = {"classpath:config/volvox-infrastructure.yml",
-                    "classpath:config/volvox-infrastructure-" + STG + ".yml"},
+            value = {"classpath:config/infrastructure.yml",
+                    "classpath:config/infrastructure-stg.yml"},
             ignoreResourceNotFound = true)
-    @Profile(STG)
+    @Profile("stg")
     static class StagingConfiguration {
         // do nothing.
     }
 
     @Configuration
     @PropertySource(factory = YamlPropertySourceFactory.class,
-            value = {"classpath:config/volvox-infrastructure.yml",
-                    "classpath:config/volvox-infrastructure-" + PRD + ".yml"},
+            value = {"classpath:config/infrastructure.yml",
+                    "classpath:config/infrastructure-prd.yml"},
             ignoreResourceNotFound = true)
-    @Profile(PRD)
+    @Profile("prd")
     static class ProductConfiguration {
         // do nothing.
     }
