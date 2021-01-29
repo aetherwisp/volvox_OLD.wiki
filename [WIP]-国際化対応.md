@@ -11,22 +11,30 @@
 volvox/
     app/
         application/
-            src/main/resources/
-                i18n/
-                    volvox-application-messages.properties          ... アプリケーション層サブモジュールのプロファイル共通のプロパティファイル
-                    volvox-application-messages_ja.properties       ... アプリケーション層サブモジュールの dev プロファイルのプロパティファイル
-                    volvox-presentation-messages.properties         ... プレゼンテーション層サブモジュールの stg プロファイルのプロパティファイル
-                    volvox-presentation-messages_ja.properties      ... プレゼンテーション層サブモジュールの stg プロファイルのプロパティファイル
+            src/main/
+                java/
+                    com/github/aetherwisp/volvox/application/
+                        VolvoxApplicationConfiguration.java
+                resources/
+                    i18n/
+                        volvox-application-messages.properties          ... アプリケーション層サブモジュールのプロファイル共通のプロパティファイル
+                        volvox-application-messages_ja.properties       ... アプリケーション層サブモジュールの dev プロファイルのプロパティファイル
+                        volvox-presentation-messages.properties         ... プレゼンテーション層サブモジュールの stg プロファイルのプロパティファイル
+                        volvox-presentation-messages_ja.properties      ... プレゼンテーション層サブモジュールの stg プロファイルのプロパティファイル
         domain/
-            src/main/resources/
-                i18n/
-                    volvox-domain-messages.properties               ... ドメイン層サブモジュールのプロファイル共通のプロパティファイル
-                    volvox-domain-messages_ja.properties            ... ドメイン層サブモジュールのプロファイル共通のプロパティファイル
+            src/main/
+                java/
+                resources/
+                    i18n/
+                        volvox-domain-messages.properties               ... ドメイン層サブモジュールのプロファイル共通のプロパティファイル
+                        volvox-domain-messages_ja.properties            ... ドメイン層サブモジュールのプロファイル共通のプロパティファイル
         infrastructure/
-            src/main/resources/
-                i18n/
-                    volvox-infrastructure-messages.properties       ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
-                    volvox-infrastructure-messages_ja.properties    ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
+            src/main/
+                java/
+                resources/
+                    i18n/
+                        volvox-infrastructure-messages.properties       ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
+                        volvox-infrastructure-messages_ja.properties    ... インフラ層サブモジュールのプロファイル共通のプロパティファイル
 ```
 
 
